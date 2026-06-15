@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio — Herramientas en Entornos Virtuales</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #1a1d27;
+    --bg3: #22263a;
+    --accent: #7c6df7;
+    --accent2: #5eead4;
+    --accent3: #f97316;
+    --accent4: #f43f5e;
+    --accent5: #a3e635;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --border: #2d3148;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* NAV */
+  nav { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 1.5rem; display: flex; gap: .25rem; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+  nav button { background: none; border: none; color: var(--text2); padding: .8rem 1rem; cursor: pointer; font-size: .85rem; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav button:hover { color: var(--text); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* HEADER */
+  header { background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%); padding: 2rem 1.5rem 1.5rem; text-align: center; border-bottom: 1px solid var(--border); }
+  header h1 { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  header p { color: var(--text2); font-size: .9rem; margin-top: .3rem; }
+  .pills { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .8rem; }
+  .pill { background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: .2rem .75rem; font-size: .75rem; color: var(--text2); }
+
+  /* SECTIONS */
+  section { display: none; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+  section.active { display: block; }
+
+  /* CARDS */
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; }
+  .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; display: flex; align-items: center; gap: .5rem; }
+  .card p, .card li { font-size: .9rem; color: var(--text2); line-height: 1.6; }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: .3rem; }
+  .tag { display: inline-block; padding: .15rem .6rem; border-radius: 6px; font-size: .72rem; font-weight: 600; text-transform: uppercase; margin-right: .3rem; }
+  .tag-blue { background: #1e3a5f; color: #7dd3fc; }
+  .tag-purple { background: #2d1f5e; color: #c4b5fd; }
+  .tag-green { background: #14352a; color: #86efac; }
+  .tag-orange { background: #3b1f0a; color: #fdba74; }
+  .tag-red { background: #3b0f16; color: #fca5a5; }
+  .tag-teal { background: #0d2f2a; color: #5eead4; }
+
+  /* TOPIC HEADER */
+  .topic-header { background: linear-gradient(135deg, var(--bg3), var(--bg2)); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+  .topic-header h1 { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+  .topic-header p { font-size: .85rem; color: var(--text2); margin-top: .25rem; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin-top: .8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th { background: var(--bg3); color: var(--accent); padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: .55rem .8rem; border-bottom: 1px solid var(--border); color: var(--text2); }
+  tr:hover td { background: rgba(124,109,247,.06); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content:''; position: absolute; left: .6rem; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 1rem; }
+  .tl-dot { position: absolute; left: -1.65rem; top: .2rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg2); }
+  .tl-year { font-size: .75rem; font-weight: 700; color: var(--accent); }
+  .tl-title { font-size: .9rem; font-weight: 600; margin: .1rem 0; }
+  .tl-text { font-size: .82rem; color: var(--text2); line-height: 1.5; }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: .7rem; }
+  .step { display: flex; gap: .9rem; align-items: flex-start; background: var(--bg3); border-radius: 10px; padding: .85rem; }
+  .step-num { background: var(--accent); color: #fff; font-weight: 800; min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex-shrink: 0; }
+  .step-body h4 { font-size: .9rem; font-weight: 700; margin-bottom: .2rem; }
+  .step-body p { font-size: .82rem; color: var(--text2); line-height: 1.5; }
+
+  /* GRID 2 COL */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 580px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* COMPARE CARD */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  @media (max-width: 580px) { .compare { grid-template-columns: 1fr; } }
+  .compare-card { background: var(--bg3); border-radius: 10px; padding: 1rem; }
+  .compare-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .6rem; }
+  .compare-card li { font-size: .82rem; color: var(--text2); margin-bottom: .3rem; list-style: none; display: flex; gap: .5rem; }
+  .compare-card li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* QUIZ */
+  .quiz-q { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; }
+  .quiz-q p { font-size: .95rem; font-weight: 600; margin-bottom: .8rem; line-height: 1.5; }
+  .quiz-opts { display: flex; flex-direction: column; gap: .5rem; }
+  .quiz-opt { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: .65rem 1rem; cursor: pointer; font-size: .88rem; text-align: left; color: var(--text); transition: all .15s; }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(124,109,247,.1); }
+  .quiz-opt.correct { background: rgba(34,197,94,.15); border-color: var(--correct); color: #86efac; }
+  .quiz-opt.wrong { background: rgba(239,68,68,.15); border-color: var(--wrong); color: #fca5a5; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-exp { display: none; background: rgba(94,234,212,.08); border-left: 3px solid var(--accent2); border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin-top: .6rem; font-size: .85rem; color: var(--accent2); line-height: 1.5; }
+  .quiz-score { background: var(--bg3); border-radius: 12px; padding: 1.2rem; text-align: center; display: none; }
+  .quiz-score h3 { font-size: 1.5rem; font-weight: 800; }
+  .quiz-score p { color: var(--text2); margin-top: .3rem; }
+  .q-counter { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .q-counter span { font-size: .82rem; color: var(--text2); }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 2px; flex: 1; margin: 0 1rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .3s; }
+
+  /* FLASHCARDS */
+  .fc-container { perspective: 1000px; margin-bottom: 1rem; }
+  .fc { width: 100%; min-height: 180px; position: relative; transform-style: preserve-3d; transition: transform .5s; cursor: pointer; }
+  .fc.flipped { transform: rotateY(180deg); }
+  .fc-front, .fc-back { position: absolute; width: 100%; min-height: 180px; backface-visibility: hidden; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+  .fc-front { background: linear-gradient(135deg, var(--bg3), #1e2240); border: 1px solid var(--border); }
+  .fc-back { background: linear-gradient(135deg, #1e2240, #1a1d27); border: 1px solid var(--accent); transform: rotateY(180deg); }
+  .fc-front p { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  .fc-back p { font-size: .9rem; color: var(--accent2); line-height: 1.6; }
+  .fc-hint { color: var(--text2); font-size: .75rem; margin-top: .5rem; }
+  .fc-nav { display: flex; gap: .8rem; justify-content: center; align-items: center; }
+  .fc-nav button { background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: .5rem 1.2rem; border-radius: 8px; cursor: pointer; font-size: .85rem; transition: all .15s; }
+  .fc-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .fc-counter { font-size: .82rem; color: var(--text2); }
+  .fc-section { margin-bottom: .5rem; font-size: .72rem; }
+
+  /* CHEATSHEET */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
+  .cheat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; border-top: 3px solid; }
+  .cheat-card h3 { font-size: .9rem; font-weight: 700; margin-bottom: .6rem; }
+  .cheat-card li { font-size: .8rem; color: var(--text2); margin-bottom: .25rem; list-style: none; display: flex; gap: .4rem; line-height: 1.4; }
+  .cheat-card li::before { content: '•'; flex-shrink: 0; }
+  .c1 { border-top-color: var(--accent); } .c1 h3 { color: var(--accent); } .c1 li::before { color: var(--accent); }
+  .c2 { border-top-color: var(--accent2); } .c2 h3 { color: var(--accent2); } .c2 li::before { color: var(--accent2); }
+  .c3 { border-top-color: var(--accent3); } .c3 h3 { color: var(--accent3); } .c3 li::before { color: var(--accent3); }
+  .c4 { border-top-color: var(--accent4); } .c4 h3 { color: var(--accent4); } .c4 li::before { color: var(--accent4); }
+  .c5 { border-top-color: var(--accent5); } .c5 h3 { color: var(--accent5); } .c5 li::before { color: var(--accent5); }
+  .c6 { border-top-color: #f472b6; } .c6 h3 { color: #f472b6; } .c6 li::before { color: #f472b6; }
+
+  /* MISC */
+  .alert { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3); border-radius: 10px; padding: .8rem 1rem; font-size: .85rem; color: #fde68a; margin-bottom: .8rem; display: flex; gap: .5rem; align-items: flex-start; }
+  .section-title { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text2); margin-bottom: .6rem; }
+  .badge { display: inline-flex; align-items: center; gap: .3rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .6rem; font-size: .75rem; color: var(--text2); margin: .2rem; }
+
+  /* BLOOM */
+  .bloom { display: flex; flex-direction: column; gap: .4rem; }
+  .bloom-level { display: flex; align-items: center; gap: .8rem; }
+  .bloom-bar { height: 28px; border-radius: 6px; display: flex; align-items: center; padding: 0 .7rem; font-size: .8rem; font-weight: 600; color: #fff; }
+  .bloom-label { font-size: .82rem; color: var(--text2); }
+
+  /* ACCORDION */
+  .acc { margin-bottom: .5rem; }
+  .acc-head { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: .75rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: .9rem; font-weight: 600; transition: all .15s; }
+  .acc-head:hover { border-color: var(--accent); }
+  .acc-body { display: none; background: var(--bg2); border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: .9rem 1rem; font-size: .85rem; color: var(--text2); line-height: 1.6; }
+  .acc-body.open { display: block; }
+  .acc-icon { transition: transform .2s; font-size: 1rem; color: var(--text2); }
+  .acc-icon.open { transform: rotate(90deg); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Guía de Estudio — Herramientas en Entornos Virtuales</h1>
+  <p>ITES René Descartes · Ing. Programación y Webmaster · 6to Cuatrimestre · 2026</p>
+  <div class="pills">
+    <span class="pill">WebQuest</span>
+    <span class="pill">Blog & Blogger</span>
+    <span class="pill">WordPress</span>
+    <span class="pill">Wikis & Notion</span>
+    <span class="pill">Flashcards ⚡</span>
+    <span class="pill">Quiz 🧠</span>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="show('webquest')">🔎 WebQuest</button>
+  <button onclick="show('blog')">✍️ Blog & Blogger</button>
+  <button onclick="show('wordpress')">🌐 WordPress</button>
+  <button onclick="show('wiki')">📖 Wikis</button>
+  <button onclick="show('cheat')">⚡ Cheat Sheet</button>
+  <button onclick="show('flash')">🃏 Flashcards</button>
+  <button onclick="show('quiz')">🧠 Quiz</button>
+</nav>
+
+<!-- =================== WEBQUEST =================== -->
+<section id="webquest" class="active">
+  <div class="topic-header">
+    <h1>🔎 WebQuest</h1>
+    <p>Unidad 1 · Sesiones 1 & 2 · Bernie Dodge, 1995</p>
+  </div>
+
+  <div class="alert">⚠️ Dato clave del examen: la WebQuest opera en los niveles 3–6 de la Taxonomía de Bloom. Una búsqueda libre se queda en nivel 1–2.</div>
+
+  <div class="card">
+    <h2>📌 ¿Qué es una WebQuest?</h2>
+    <p>Actividad de aprendizaje orientada a la investigación donde la mayoría o toda la información proviene de recursos de la web <strong>diseñados, seleccionados y organizados por el docente</strong>.</p>
+    <p style="margin-top:.6rem"><span class="tag tag-purple">Bernie Dodge</span> la creó en 1995 en SDSU. No es buscar en Google — el alumno investiga con propósito claro y recursos ya filtrados.</p>
+  </div>
+
+  <div class="card">
+    <h2>📅 Evolución Histórica</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1995</div><div class="tl-title">WebQuest Original</div><div class="tl-text">Bernie Dodge la crea en SDSU para usar internet con propósito pedagógico.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">1999</div><div class="tl-title">Refinamiento con March</div><div class="tl-text">Tom March colabora: se definen los 6 elementos estructurales y se publican rúbricas de evaluación.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2002</div><div class="tl-title">Expansión global</div><div class="tl-text">Traducida a más de 20 idiomas. Repositorios: webquest.org y zunal.com. Adopción en Europa y Latinoamérica.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent5)"></div><div class="tl-year">2007</div><div class="tl-title">WebQuest 2.0</div><div class="tl-text">Dodge la actualiza para la Web 2.0: incorpora wikis, blogs y herramientas colaborativas. El alumno ahora también CREA contenido.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Los 6 Elementos (Dodge, 1997)</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Introducción</h4><p>Contextualiza el escenario. Genera motivación. Responde: ¿Por qué este tema es relevante? <strong>No da las respuestas</strong> — eso es un error frecuente.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Tarea</h4><p>Define con precisión el <strong>PRODUCTO final</strong>. Es el corazón de la WebQuest. Debe ser alcanzable, auténtica y motivadora. Nivel Bloom 3+.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Proceso</h4><p>Describe los pasos que el alumno debe seguir. Incluye verbos de pensamiento complejo: compara, analiza, argumenta. No solo: lee, busca, escribe.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><h4>Recursos</h4><p>Lista de URLs, documentos, videos y fuentes seleccionadas por el docente. <strong>No es búsqueda libre</strong>. Deben ser verificados antes de publicar.</p></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-body"><h4>Evaluación</h4><p>Rúbrica detallada con criterios, indicadores y niveles de logro. <strong>Debe entregarse ANTES de empezar</strong>, no al final.</p></div></div>
+      <div class="step"><div class="step-num">06</div><div class="step-body"><h4>Conclusión</h4><p>Cierra la experiencia. Invita a reflexionar, transferir lo aprendido y abre la puerta a nuevas preguntas.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Taxonomía de Bloom y la WebQuest</h2>
+    <div class="bloom">
+      <div class="bloom-level"><div class="bloom-bar" style="width:100%;background:#7c6df7">6 — Crear</div><div class="bloom-label">✅ WebQuest opera aquí</div></div>
+      <div class="bloom-level"><div class="bloom-bar" style="width:90%;background:#6d5fe0">5 — Evaluar</div><div class="bloom-label">✅ WebQuest opera aquí</div></div>
+      <div class="bloom-level"><div class="bloom-bar" style="width:78%;background:#5c4fc0">4 — Analizar</div><div class="bloom-label">✅ WebQuest opera aquí</div></div>
+      <div class="bloom-level"><div class="bloom-bar" style="width:65%;background:#4a3fa0">3 — Aplicar</div><div class="bloom-label">✅ WebQuest opera aquí</div></div>
+      <div class="bloom-level"><div class="bloom-bar" style="width:50%;background:#94a3b8">2 — Comprender</div><div class="bloom-label">⚠️ Búsqueda libre se queda aquí</div></div>
+      <div class="bloom-level"><div class="bloom-bar" style="width:35%;background:#64748b">1 — Recordar</div><div class="bloom-label">❌ Solo búsqueda libre</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ Tipos de WebQuest (Dodge, 1997)</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left: 3px solid var(--accent2)">
+        <h3 style="color:var(--accent2)">Corto Plazo</h3>
+        <ul>
+          <li>Duración: 1 a 3 sesiones</li>
+          <li>Objetivo: adquisición e integración de conocimiento nuevo</li>
+          <li>Bloom: niveles 2–3</li>
+          <li>Producto más simple, menos etapas</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="border-left: 3px solid var(--accent3)">
+        <h3 style="color:var(--accent3)">Largo Plazo</h3>
+        <ul>
+          <li>Duración: 1 semana a 1 mes</li>
+          <li>Objetivo: extensión y refinamiento del conocimiento</li>
+          <li>Bloom: niveles 4–6</li>
+          <li>Producto complejo, roles, múltiples fases</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>❌ Los 5 Errores más Comunes en el Diseño</h2>
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">01 — Tarea de bajo nivel cognitivo <span class="acc-icon">›</span></div>
+      <div class="acc-body">❌ "Busca información sobre el cambio climático y haz un resumen."<br>✅ "Eres asesor del gobierno. Analiza 3 políticas de mitigación y recomienda la más viable para México con datos."</div>
+    </div>
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">02 — Recursos como sustituto de búsqueda libre <span class="acc-icon">›</span></div>
+      <div class="acc-body">❌ "Recursos: busca en Google artículos sobre el tema."<br>✅ Listar 5–8 URLs específicas, verificadas y organizadas por subtema o rol.</div>
+    </div>
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">03 — Proceso sin estructura cognitiva <span class="acc-icon">›</span></div>
+      <div class="acc-body">❌ "Paso 1: Lee. Paso 2: Investiga. Paso 3: Entrega."<br>✅ Pasos que incluyan comparar fuentes, tomar decisiones y justificarlas.</div>
+    </div>
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">04 — Evaluación genérica o inexistente <span class="acc-icon">›</span></div>
+      <div class="acc-body">❌ "Se evaluará la presentación, el contenido y la creatividad."<br>✅ Rúbrica con criterios, indicadores, 4 niveles de logro y porcentaje por criterio.</div>
+    </div>
+    <div class="acc">
+      <div class="acc-head" onclick="toggleAcc(this)">05 — Introducción que da las respuestas <span class="acc-icon">›</span></div>
+      <div class="acc-body">❌ "El cambio climático es un problema global causado por el CO₂. Aprenderás sus causas y consecuencias."<br>✅ Plantear el escenario y la pregunta central sin responderla — el alumno debe descubrirlo.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Rúbrica de Bellofatto et al. (2001)</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Dimensión</th><th>Puntos</th><th>¿Qué evalúa?</th></tr>
+        <tr><td>Motivación estética</td><td>20 pts</td><td>¿Es visualmente atractiva y genera interés?</td></tr>
+        <tr><td>Potencial cognitivo de la tarea</td><td>25 pts</td><td>¿La tarea exige pensamiento de orden superior?</td></tr>
+        <tr><td>Calidad de los recursos</td><td>20 pts</td><td>¿Son relevantes, suficientes y actualizados?</td></tr>
+        <tr><td>Andamiaje del proceso</td><td>20 pts</td><td>¿Guía progresivamente con apoyo al pensamiento?</td></tr>
+        <tr><td>Evaluación alineada</td><td>15 pts</td><td>¿La rúbrica es clara y coherente con la tarea?</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =================== BLOG =================== -->
+<section id="blog">
+  <div class="topic-header" style="border-left-color: var(--accent2)">
+    <h1>✍️ Blog, Blogger y Publicación</h1>
+    <p>Unidad 2 · Sesiones 3, 4 & 5</p>
+  </div>
+
+  <div class="card">
+    <h2 style="color:var(--accent2)">📌 ¿Qué es un Blog?</h2>
+    <p>Sitio web de publicación periódica organizado en <strong>orden cronológico inverso</strong>, donde el autor (blogger) publica entradas de contenido propio que los lectores pueden comentar.</p>
+    <div class="grid2" style="margin-top:.8rem">
+      <div class="compare-card" style="border-left: 3px solid var(--accent2)">
+        <h3 style="color:var(--accent2)">4 Características</h3>
+        <ul><li>📅 Cronológico inverso — lo más nuevo aparece primero</li><li>✍️ Autoría identificada — voz propia, responsabilidad</li><li>💬 Interactividad — comentarios, conversación bidireccional</li><li>🔗 Hipertextual — se conecta con otros recursos en red</li></ul>
+      </div>
+      <div class="compare-card">
+        <h3>5 Tipos de Blog</h3>
+        <ul><li>✍️ Personal — diario, portafolio de vida</li><li>📌 Temático — área específica, curador de contenido</li><li>🏢 Corporativo — empresa, marca profesional</li><li>🎓 Edublog — blog de aula, bitácora académica</li><li>👥 Colaborativo — múltiples autores, revista digital</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Evolución Histórica del Blog</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">1994</div><div class="tl-title">Primer blog</div><div class="tl-text">Justin Hall publica links.net. El término "weblog" aún no existía.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">1997</div><div class="tl-title">Nace el término</div><div class="tl-text">Jorn Barger acuña "weblog". Peter Merholz lo abrevia a "blog" accidentalmente en 1999.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">1999</div><div class="tl-title">Blogger y LiveJournal</div><div class="tl-text">Pyra Labs lanza Blogger.com — primera plataforma gratuita sin programar. Democratiza la publicación web.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">2003</div><div class="tl-title">WordPress y el auge</div><div class="tl-text">Matt Mullenweg lanza WordPress. Impulsa el 43% de los sitios web del mundo.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-year">2007+</div><div class="tl-title">El edublog</div><div class="tl-text">Docentes e instituciones adoptan el blog como herramienta pedagógica formal.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔵 ¿Qué es Blogger?</h2>
+    <p>Plataforma de publicación de blogs gratuita <strong>propiedad de Google</strong> (desde 2003), sin necesidad de programación ni servidor propio.</p>
+    <div class="table-wrap" style="margin-top:.8rem">
+      <table>
+        <tr><th>Criterio</th><th>Blogger</th><th>WordPress.com</th><th>WordPress.org</th></tr>
+        <tr><td>Costo</td><td>Gratuito</td><td>Gratuito (básico)</td><td>Gratis + Hosting $3-10/mes</td></tr>
+        <tr><td>Hospedaje</td><td>Google (automático)</td><td>WordPress Inc.</td><td>Tú eliges</td></tr>
+        <tr><td>Plugins</td><td>No disponibles</td><td>Limitados</td><td>+60,000</td></tr>
+        <tr><td>Control técnico</td><td>Bajo</td><td>Medio</td><td>Total</td></tr>
+        <tr><td>Ideal para</td><td>Blogs educativos, principiantes</td><td>Blogs sin servidor</td><td>Proyectos avanzados</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗂️ Panel de Administración de Blogger — 7 Secciones</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Nueva entrada</h4><p>Editor WYSIWYG y modo HTML. Crear contenido: texto, imágenes, videos, enlaces y código incrustado.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Entradas</h4><p>Lista de publicadas, borradores y programadas. Gestión del historial de publicaciones.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Páginas</h4><p>Páginas estáticas independientes del flujo cronológico. Ej: Acerca de, Contacto, Recursos del curso.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><h4>Comentarios</h4><p>Aprobar, eliminar o marcar como spam. Moderación automática configurable.</p></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-body"><h4>Estadísticas</h4><p>Visitas, fuentes de tráfico y países. Métricas básicas del blog.</p></div></div>
+      <div class="step"><div class="step-num">06</div><div class="step-body"><h4>Diseño / Tema</h4><p>Plantillas visuales, gadgets y personalización del diseño del blog.</p></div></div>
+      <div class="step"><div class="step-num">07</div><div class="step-body"><h4>Configuración</h4><p>Título, descripción, privacidad, permisos de lectura y configuración HTTPS.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔄 Ciclo Completo de Publicación en Blogger (6 etapas)</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Planificar</h4><p>Definir tema, audiencia, objetivo y tipo de contenido.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Redactar</h4><p>Borrador: párrafo de apertura + desarrollo con H2/H3 + cierre con pregunta o llamada a la acción.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Enriquecer</h4><p>Multimedia: imágenes con alt text, videos embebidos, listas, citas, código HTML.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Optimizar (SEO)</h4><p>Título descriptivo (50–70 chars), URL permanente limpia, etiquetas consistentes, alt text en todas las imágenes.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Previsualizar</h4><p>Vista previa en escritorio y móvil antes de publicar.</p></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><h4>Publicar</h4><p>Publicar inmediatamente o programar. Compartir link y activar moderación de comentarios.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ Tipos de Contenido Multimedia en Blogger</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left: 3px solid var(--accent2)">
+        <h3 style="color:var(--accent2)">Imágenes ✅</h3>
+        <ul><li>Formato WebP o JPEG para carga rápida</li><li>Dimensión máx. 1200px de ancho</li><li>Siempre completar el campo Alt text</li><li>Alineación: izquierda, derecha o centro</li></ul>
+      </div>
+      <div class="compare-card" style="border-left: 3px solid var(--accent3)">
+        <h3 style="color:var(--accent3)">Videos ▶️</h3>
+        <ul><li>El video NO se almacena en Blogger</li><li>Insertar desde YouTube (URL)</li><li>Verificar que el video sea público</li><li>Máx. 2 videos por entrada</li></ul>
+      </div>
+    </div>
+    <div style="margin-top:.7rem" class="compare-card" style="border-left: 3px solid var(--accent4)">
+      <h3 style="color:var(--accent4)">Código embebido &#60;/&#62;</h3>
+      <ul class="compare-card" style="list-style:none;padding:0">
+        <li>✅ Formularios Google, Google Slides, GitHub Gist, Google Maps, CodePen</li>
+        <li>❌ Scripts de terceros desconocidos, iframes HTTP (sin S)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================== WORDPRESS =================== -->
+<section id="wordpress">
+  <div class="topic-header" style="border-left-color: var(--accent3)">
+    <h1>🌐 WordPress</h1>
+    <p>Unidad 2 · Sesiones 6 & 7 · CMS más usado del mundo</p>
+  </div>
+
+  <div class="card">
+    <h2 style="color:var(--accent3)">📌 ¿Qué es WordPress?</h2>
+    <p>Sistema de Gestión de Contenidos (CMS) de <strong>código abierto</strong> que permite crear y administrar sitios web sin escribir código desde cero.</p>
+    <div class="grid2" style="margin-top:.8rem">
+      <div style="background:var(--bg3);border-radius:10px;padding:.9rem;text-align:center"><div style="font-size:2rem;font-weight:900;color:var(--accent3)">43%</div><div style="font-size:.78rem;color:var(--text2)">de todos los sitios web del mundo</div></div>
+      <div style="background:var(--bg3);border-radius:10px;padding:.9rem;text-align:center"><div style="font-size:2rem;font-weight:900;color:var(--accent3)">60,000+</div><div style="font-size:.78rem;color:var(--text2)">plugins disponibles</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ La distinción más importante: WordPress.com vs WordPress.org</h2>
+    <div class="alert">El error más común: confundirlos. Son el mismo software base pero con modelos COMPLETAMENTE distintos.</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Criterio</th><th>WordPress.com</th><th>WordPress.org</th></tr>
+        <tr><td>Costo</td><td>Gratuito / desde $4 USD/mes</td><td>Gratis (soft.) + Hosting $3–10/mes</td></tr>
+        <tr><td>Hospedaje</td><td>Automattic gestiona todo</td><td>Tú contratas y configuras</td></tr>
+        <tr><td>Dominio</td><td>wordpress.com gratis o propio (pago)</td><td>Dominio propio obligatorio</td></tr>
+        <tr><td>Plugins</td><td>Limitados (plan gratuito: ninguno)</td><td>+60,000 disponibles</td></tr>
+        <tr><td>Control técnico</td><td>Medio</td><td>Total (código, BD, servidor)</td></tr>
+        <tr><td>Ideal para</td><td>Bloggers, docentes, sin servidor</td><td>Profesionales, tiendas, portales</td></tr>
+        <tr><td>En clase</td><td>✅ Versión que usamos</td><td>Solo nivel conceptual</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Evolución Histórica de WordPress</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2003</div><div class="tl-title">Nacimiento</div><div class="tl-text">Matt Mullenweg y Mike Little lanzan WordPress como fork de b2/cafelog. Código abierto desde el día 1.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2005</div><div class="tl-title">WordPress.com</div><div class="tl-text">Automattic lanza la versión hospedada. Cualquier persona puede crear un blog gratis.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2010</div><div class="tl-title">Domina el web</div><div class="tl-text">Supera el 13% de todos los sitios web. Miles de contribuidores globales.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-year">2018</div><div class="tl-title">Gutenberg</div><div class="tl-text">WP 5.0 lanza el editor de bloques Gutenberg. Diseño visual sin código.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗂️ Panel de WordPress.com — 8 Secciones</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Escritorio</h4><p>Vista general: actividad reciente, comentarios pendientes, borradores y estadísticas de visitas.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Entradas</h4><p>Publicadas, borradores, programadas y papelera. Acceso al editor.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Medios</h4><p>Biblioteca global de imágenes, videos y archivos. Diferencia clave vs Blogger: en WordPress son globales, no ligadas a una entrada.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><h4>Páginas</h4><p>Páginas estáticas: Inicio, Acerca de, Contacto.</p></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-body"><h4>Comentarios</h4><p>Moderación: aprobar, rechazar, spam.</p></div></div>
+      <div class="step"><div class="step-num">06</div><div class="step-body"><h4>Apariencia</h4><p>Temas, menús, widgets y personalización. Equivalente a Diseño + Tema en Blogger.</p></div></div>
+      <div class="step"><div class="step-num">07</div><div class="step-body"><h4>Plugins</h4><p>Solo en WP.org o planes premium. Extensiones que agregan funcionalidades.</p></div></div>
+      <div class="step"><div class="step-num">08</div><div class="step-body"><h4>Ajustes</h4><p>Título, descripción, URL, zona horaria, privacidad y permisos.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Gutenberg: Editor Clásico vs Bloques</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left: 3px solid var(--text2)">
+        <h3 style="color:var(--text2)">Editor Clásico (pre-2018)</h3>
+        <ul><li>Área de texto única como procesador de texto</li><li>Imágenes con control básico de posición</li><li>Columnas requerían HTML o plugins</li><li>Sin reutilización de estructuras</li><li>Vista previa necesaria constantemente</li></ul>
+      </div>
+      <div class="compare-card" style="border-left: 3px solid var(--accent3)">
+        <h3 style="color:var(--accent3)">Gutenberg (2018–hoy)</h3>
+        <ul><li>Cada elemento es un bloque independiente</li><li>Imágenes con controles visuales completos</li><li>Columnas, Grupo y Botón sin código</li><li>Bloques reutilizables disponibles</li><li>WYSIWYG real — lo que ves = lo que verá el lector</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧱 6 Bloques Avanzados de Gutenberg más importantes</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--accent3)">⊟</div><div class="step-body"><h4>Columnas</h4><p>Comparativas lado a lado, código + resultado. Distribución: 50/50, 33/67. Bloom 6 — Crear layouts profesionales sin HTML.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent3)">&lt;/&gt;</div><div class="step-body"><h4>Código</h4><p>Resaltado de sintaxis automático. Para tutoriales técnicos, JS, PHP, Python, CSS. Bloom 5 — Evaluar.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent3)">⊞</div><div class="step-body"><h4>Galería</h4><p>Múltiples imágenes en cuadrícula. Columnas 2–4, recorte automático. Bloom 3 — Aplicar.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent3)">⬜</div><div class="step-body"><h4>Botón</h4><p>CTA sin CSS: "Ver proyecto", "Ir al repositorio". Color, borde y estilo desde panel lateral.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent3)">❝</div><div class="step-body"><h4>Cita</h4><p>Referenciar autores, definiciones clave, documentación oficial. Bloom 2 — Comprender.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent3)">♻</div><div class="step-body"><h4>Bloque Reutilizable</h4><p>Diseñar una vez, usar en todas las entradas. Consistencia sin esfuerzo repetitivo.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔄 Ciclo de Publicación en WordPress vs Blogger</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Etapa</th><th>WordPress</th><th>Blogger</th></tr>
+        <tr><td>Crear entrada</td><td>Entradas → Añadir nueva. Editor ocupa toda la pantalla.</td><td>Botón "Nueva entrada" en panel lateral.</td></tr>
+        <tr><td>Agregar contenido</td><td>Clic en "+" → seleccionar bloque → configurar.</td><td>Barra de herramientas única.</td></tr>
+        <tr><td>Configurar</td><td>Panel lateral unificado con todas las opciones.</td><td>Opciones dispersas.</td></tr>
+        <tr><td>Vista previa</td><td>Alterna escritorio/tablet/móvil sin salir del editor.</td><td>Abre nueva pestaña.</td></tr>
+        <tr><td>Visibilidad</td><td>Pública / Privada / Protegida por contraseña.</td><td>Público / Privado.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏷️ Categorías vs Etiquetas en WordPress</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left: 3px solid var(--accent3)">
+        <h3 style="color:var(--accent3)">Categorías</h3>
+        <ul><li>Estructura jerárquica</li><li>Una categoría puede tener subcategorías hijas</li><li>Organización temática amplia</li></ul>
+      </div>
+      <div class="compare-card" style="border-left: 3px solid var(--accent2)">
+        <h3 style="color:var(--accent2)">Etiquetas</h3>
+        <ul><li>Estructura plana — sin jerarquía</li><li>Palabras clave específicas</li><li>Equivalente a las etiquetas de Blogger</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== WIKIS =================== -->
+<section id="wiki">
+  <div class="topic-header" style="border-left-color: var(--accent5)">
+    <h1>📖 Wikis</h1>
+    <p>Unidad 3 · Sesiones 8 & 9 · Características, herramientas y Notion</p>
+  </div>
+
+  <div class="card">
+    <h2 style="color:var(--accent5)">📌 ¿Qué es una Wiki?</h2>
+    <p>Sitio web cuyas páginas pueden ser <strong>creadas, editadas y enlazadas por cualquier usuario con acceso</strong>, de forma colaborativa y sin necesidad de conocer HTML. El nombre viene del hawaiano <em>"wiki wiki"</em> = rápido.</p>
+    <div class="timeline" style="margin-top:.8rem">
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent5)"></div><div class="tl-year">1995</div><div class="tl-title">Ward Cunningham crea WikiWikiWeb</div><div class="tl-text">Para Portland Pattern Repository. Objetivo: que programadores compartieran patrones de diseño colaborativamente.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent5)"></div><div class="tl-year">2001</div><div class="tl-title">Wikipedia</div><div class="tl-text">Jimmy Wales y Larry Sanger lanzan Wikipedia. La Wiki más grande del mundo.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--accent5)"></div><div class="tl-year">Hoy</div><div class="tl-title">Estándar empresarial</div><div class="tl-text">Confluence, Notion, GitHub Wiki, Fandom. Más de 50 millones de artículos en Wikipedia en 300+ idiomas.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🆚 Wiki vs Blog vs Google Docs</h2>
+    <div class="alert">La fila clave: <strong>"Edición de lo ajeno"</strong> — esa es la diferencia fundamental. En Wiki, cualquier miembro puede editar lo que otro escribió.</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Criterio</th><th>Blog/WordPress</th><th>Google Docs</th><th>Wiki</th></tr>
+        <tr><td>Autoría</td><td>Individual</td><td>Propietario + permiso explícito</td><td>Cualquier miembro puede editar cualquier página</td></tr>
+        <tr><td>Organización</td><td>Cronológica</td><td>Documentos en carpetas</td><td>Red de páginas enlazadas</td></tr>
+        <tr><td><strong>Edición de lo ajeno</strong></td><td>❌ No</td><td>Solo con permiso</td><td>✅ Sí</td></tr>
+        <tr><td>Historial</td><td>Básico/ninguno</td><td>Por documento</td><td>Completo por página y usuario</td></tr>
+        <tr><td>Uso educativo</td><td>Portafolio individual</td><td>Documento único</td><td>Base de conocimiento colectiva</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Las 7 Características de cualquier Wiki</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">01</div><div class="step-body"><h4>Edición abierta y colaborativa</h4><p>Cualquier usuario autorizado puede crear, editar y eliminar páginas. Sin edición abierta → <strong>no es una Wiki</strong>.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">02</div><div class="step-body"><h4>Historial de versiones</h4><p>Cada modificación registrada con fecha, hora y usuario. Cualquier versión anterior puede recuperarse.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">03</div><div class="step-body"><h4>Sistema de páginas enlazadas</h4><p>Las páginas se conectan mediante enlaces internos. Estructura en red — no en lista. Blog = cronología lineal · Wiki = red temática.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">04</div><div class="step-body"><h4>Sin cronología de publicación</h4><p>No hay "entrada más reciente" ni feed. Las páginas son atemporales. Ideal para conocimiento que no caduca.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">05</div><div class="step-body"><h4>Control de acceso configurable</h4><p>Pública / Semi-pública (todos leen, solo miembros editan) / Privada. La misma herramienta funciona para Wikipedia y para documentación interna.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">06</div><div class="step-body"><h4>Sintaxis simplificada</h4><p>Markdown o editor visual (WYSIWYG). No se necesita saber HTML. Accesible para cualquier miembro del equipo.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">07</div><div class="step-body"><h4>Búsqueda interna</h4><p>Indexa el contenido de todas las páginas. Sin búsqueda, una Wiki grande se vuelve inutilizable.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌍 Wikis Reales — Más Allá de Wikipedia</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left:3px solid var(--accent5)"><h3 style="color:var(--accent5)">Arch Linux Wiki</h3><ul><li>wiki.archlinux.org</li><li>La Wiki técnica mejor mantenida del mundo</li><li>Comunidad de usuarios técnicos, voluntarios</li></ul></div>
+      <div class="compare-card" style="border-left:3px solid var(--accent2)"><h3 style="color:var(--accent2)">MDN Web Docs</h3><ul><li>developer.mozilla.org</li><li>Referencia de HTML, CSS, JS y APIs</li><li>El estándar que usan los desarrolladores web</li></ul></div>
+      <div class="compare-card" style="border-left:3px solid var(--accent3)"><h3 style="color:var(--accent3)">Minecraft Wiki (Fandom)</h3><ul><li>minecraft.wiki</li><li>Documenta todos los elementos del juego</li><li>Modelo Fandom (antes Wikia)</li></ul></div>
+      <div class="compare-card" style="border-left:3px solid var(--accent4)"><h3 style="color:var(--accent4)">GitHub Wiki — React</h3><ul><li>github.com/facebook/react/wiki</li><li>Arquitectura, guías de contribución, decisiones técnicas</li><li>Meta + contribuidores open source</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✅ ¿Cuándo USAR una Wiki? / ❌ ¿Cuándo NO?</h2>
+    <div class="compare">
+      <div class="compare-card" style="border-left:3px solid var(--correct)">
+        <h3 style="color:var(--correct)">✅ USAR WIKI cuando...</h3>
+        <ul>
+          <li>El conocimiento lo construye más de 1 persona</li>
+          <li>El contenido es referencia a largo plazo</li>
+          <li>Hay rotación de personas</li>
+          <li>El proyecto tiene 3+ semanas y crece</li>
+          <li>Se necesita historial de cambios</li>
+          <li>Hay contenido interrelacionado</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="border-left:3px solid var(--wrong)">
+        <h3 style="color:var(--wrong)">❌ NO usar Wiki cuando...</h3>
+        <ul>
+          <li>El proyecto es de una sola persona</li>
+          <li>El contenido cambia tan rápido que siempre estará desactualizado</li>
+          <li>Necesitan comunicación en tiempo real (usa Slack)</li>
+          <li>El proyecto dura menos de una semana</li>
+          <li>El equipo no tiene disciplina para mantenerla</li>
+          <li>El objetivo es un único documento final</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Crear una Wiki en Notion — 8 Pasos</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">1</div><div class="step-body"><h4>Crear cuenta en Notion</h4><p>notion.so → "Get Notion free" → registrarse con Google. Plan Personal gratuito: ilimitado para uso individual.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">2</div><div class="step-body"><h4>Crear el Workspace</h4><p>Darle nombre descriptivo: "HEV 2026" o "Wiki Proyecto X". Este es el contenedor principal.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">3</div><div class="step-body"><h4>Crear la página raíz</h4><p>Barra lateral → "+" → Título: "Wiki [Nombre del Proyecto]". Esta es la página de inicio — el índice general.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">4</div><div class="step-body"><h4>Diseñar la estructura de navegación</h4><p>Secciones principales: /Introducción · /Miembros · /Páginas temáticas · /Glosario · /Historial de decisiones.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">5</div><div class="step-body"><h4>Crear subpáginas</h4><p>"+" → "Subpágina". Notion organiza en árbol jerárquico en la barra lateral.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">6</div><div class="step-body"><h4>Agregar contenido</h4><p>Notion usa bloques (igual que Gutenberg): texto, encabezados, tablas, imágenes, código, listas.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">7</div><div class="step-body"><h4>Crear enlaces internos</h4><p>Escribir "@" + nombre de la página o "[[" + nombre. Igual que la sintaxis de MediaWiki o GitHub Wiki.</p></div></div>
+      <div class="step"><div class="step-num" style="background:var(--accent5);color:#000">8</div><div class="step-body"><h4>Configurar acceso</h4><p>"Share" → Solo yo / Personas específicas / Cualquiera con el enlace. Para Wiki colaborativa: invitar por email.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏗️ Las 5 Decisiones ANTES de crear una Wiki</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num" style="background:#f472b6;color:#000">1</div><div class="step-body"><h4>¿Para quién es?</h4><p>¿Privada (equipo interno), semi-pública (comunidad) o pública? Define el control de acceso desde el inicio.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#f472b6;color:#000">2</div><div class="step-body"><h4>¿Qué documenta?</h4><p>Sin un tema claro, se convierte en un repositorio caótico donde nadie sabe qué buscar.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#f472b6;color:#000">3</div><div class="step-body"><h4>¿Cuál es la jerarquía?</h4><p>¿Cuáles son las 5–10 páginas principales? Si está mal diseñada, reorganizarla rompe todos los enlaces.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#f472b6;color:#000">4</div><div class="step-body"><h4>¿Quién mantiene qué?</h4><p>Sin responsables claros, se abandona en semanas. El mantenimiento no es automático.</p></div></div>
+      <div class="step"><div class="step-num" style="background:#f472b6;color:#000">5</div><div class="step-body"><h4>¿Cuándo se considera "lista"?</h4><p>Las Wikis son organismos vivos. Define un criterio mínimo de lanzamiento para no esperar la perfección.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CHEAT SHEET =================== -->
+<section id="cheat">
+  <div class="topic-header" style="border-left-color: var(--warn)">
+    <h1>⚡ Cheat Sheet — Resumen Rápido</h1>
+    <p>Todo lo que necesitas recordar en un vistazo</p>
+  </div>
+  <div class="cheat-grid">
+    <div class="cheat-card c1">
+      <h3>🔎 WebQuest — Datos Clave</h3>
+      <ul>
+        <li>Creador: Bernie Dodge, 1995, SDSU</li>
+        <li>6 elementos: Intro, Tarea, Proceso, Recursos, Evaluación, Conclusión</li>
+        <li>Opera en Bloom 3–6 (no niveles 1–2)</li>
+        <li>2 tipos: Corto (1–3 ses.) y Largo (1 sem.–1 mes)</li>
+        <li>Rúbrica Bellofatto 2001: 5 dimensiones, 100 pts total</li>
+        <li>Tarea = corazón de la WebQuest</li>
+        <li>Rúbrica se entrega ANTES, no después</li>
+      </ul>
+    </div>
+    <div class="cheat-card c2">
+      <h3>✍️ Blog — Datos Clave</h3>
+      <ul>
+        <li>Orden cronológico inverso</li>
+        <li>Primer blog: Justin Hall, 1994 (links.net)</li>
+        <li>Término "blog": Peter Merholz, 1999</li>
+        <li>5 tipos: personal, temático, corporativo, edublog, colaborativo</li>
+        <li>4 características: cronológico, autoría, interactivo, hipertextual</li>
+        <li>Blogger: propiedad de Google desde 2003</li>
+        <li>Blogger panel: 7 secciones</li>
+      </ul>
+    </div>
+    <div class="cheat-card c3">
+      <h3>🌐 WordPress — Datos Clave</h3>
+      <ul>
+        <li>CMS más usado: 43% del web</li>
+        <li>Fundado por Matt Mullenweg, 2003</li>
+        <li>WordPress.com: hospedado por Automattic</li>
+        <li>WordPress.org: software libre, tú pones el servidor</li>
+        <li>Gutenberg: editor de bloques desde 2018 (WP 5.0)</li>
+        <li>Panel WP.com: 8 secciones</li>
+        <li>Categorías = jerárquicas / Etiquetas = planas</li>
+      </ul>
+    </div>
+    <div class="cheat-card c4">
+      <h3>📖 Wikis — Datos Clave</h3>
+      <ul>
+        <li>Ward Cunningham crea la primera Wiki: 1995</li>
+        <li>Wikipedia: Jimmy Wales & Larry Sanger, 2001</li>
+        <li>"wiki wiki" = rápido (hawaiano)</li>
+        <li>7 características: edición abierta, historial, páginas enlazadas, sin cronología, acceso configurable, sintaxis simple, búsqueda</li>
+        <li>Diferencia clave vs Blog/Docs: edición de lo ajeno</li>
+        <li>Herramientas: Notion, GitHub Wiki, Confluence, Fandom</li>
+        <li>Notion: 8 pasos, "@" o "[[" para enlaces internos</li>
+      </ul>
+    </div>
+    <div class="cheat-card c5">
+      <h3>⚠️ Errores frecuentes en examen</h3>
+      <ul>
+        <li>Confundir WP.com con WP.org (son modelos distintos)</li>
+        <li>Decir que WebQuest opera en Bloom 1–2</li>
+        <li>Dar la rúbrica DESPUÉS en una WebQuest</li>
+        <li>Confundir Wiki con blog colaborativo</li>
+        <li>Decir que Blog y Wiki son lo mismo</li>
+        <li>Olvidar que Blogger es de Google</li>
+        <li>Confundir categorías (jerárquicas) con etiquetas (planas)</li>
+      </ul>
+    </div>
+    <div class="cheat-card c6">
+      <h3>🔁 Comparativa rápida Blog vs Wiki</h3>
+      <ul>
+        <li>Blog: cronológico · Wiki: temático/red</li>
+        <li>Blog: 1 autor por entrada · Wiki: todos editan todo</li>
+        <li>Blog: no historial nativo · Wiki: historial completo</li>
+        <li>Blog: comentarios del lector · Wiki: discusión de editores</li>
+        <li>Blog: fecha es central · Wiki: fecha no importa</li>
+        <li>Blog: permanencia alta · Wiki: permanencia alta + versionado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FLASHCARDS =================== -->
+<section id="flash">
+  <div class="topic-header" style="border-left-color: var(--accent2)">
+    <h1>🃏 Flashcards</h1>
+    <p>Toca la tarjeta para ver la respuesta</p>
+  </div>
+  <div class="fc-container" onclick="flipCard()">
+    <div class="fc" id="fc">
+      <div class="fc-front">
+        <div class="fc-section" id="fc-section" style="color:var(--accent)"></div>
+        <p id="fc-q">Cargando...</p>
+        <div class="fc-hint" style="margin-top:.8rem">👆 Toca para ver la respuesta</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-section" style="color:var(--accent2)">Respuesta</div>
+        <p id="fc-a"></p>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button onclick="prevCard()">← Anterior</button>
+    <span class="fc-counter" id="fc-counter">1 / 30</span>
+    <button onclick="nextCard()">Siguiente →</button>
+  </div>
+  <p style="text-align:center;color:var(--text2);font-size:.8rem;margin-top:.5rem">Usa las flechas o toca la tarjeta para navegar</p>
+</section>
+
+<!-- =================== QUIZ =================== -->
+<section id="quiz">
+  <div class="topic-header" style="border-left-color: var(--accent4)">
+    <h1>🧠 Quiz de Práctica</h1>
+    <p>20 preguntas estilo examen — pon a prueba tu conocimiento</p>
+  </div>
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score">
+    <h3 id="score-emoji"></h3>
+    <h3 id="score-num" style="color:var(--accent)"></h3>
+    <p id="score-msg"></p>
+    <button onclick="resetQuiz()" style="margin-top:1rem;background:var(--accent);color:#fff;border:none;padding:.6rem 1.5rem;border-radius:8px;cursor:pointer;font-size:.9rem">🔄 Repetir quiz</button>
+  </div>
+</section>
+
+<script>
+// =================== NAVIGATION ===================
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// =================== ACCORDION ===================
+function toggleAcc(head) {
+  const body = head.nextElementSibling;
+  const icon = head.querySelector('.acc-icon');
+  body.classList.toggle('open');
+  icon.classList.toggle('open');
+}
+
+// =================== FLASHCARDS ===================
+const cards = [
+  { s:"WebQuest", q:"¿Quién creó la WebQuest y en qué año?", a:"Bernie Dodge, en 1995, en la Universidad Estatal de San Diego (SDSU)." },
+  { s:"WebQuest", q:"¿Cuáles son los 6 elementos obligatorios de una WebQuest según Dodge?", a:"Introducción, Tarea, Proceso, Recursos, Evaluación y Conclusión." },
+  { s:"WebQuest", q:"¿En qué niveles de la Taxonomía de Bloom opera la WebQuest?", a:"En los niveles 3 al 6: Aplicar, Analizar, Evaluar y Crear. Una búsqueda libre se queda en niveles 1–2." },
+  { s:"WebQuest", q:"¿Cuál es el 'corazón' de la WebQuest y por qué?", a:"La Tarea. Define con precisión el producto final y debe exigir pensamiento de nivel Bloom 3 o superior." },
+  { s:"WebQuest", q:"¿Cuándo debe entregarse la rúbrica al alumno en una WebQuest?", a:"ANTES de empezar la actividad, no al final. Criterios vagos como 'calidad del trabajo' no son válidos." },
+  { s:"WebQuest", q:"¿Cuáles son los 2 tipos de WebQuest según Dodge (1997)?", a:"Corto Plazo (1–3 sesiones, Bloom 2–3) y Largo Plazo (1 semana a 1 mes, Bloom 4–6)." },
+  { s:"WebQuest", q:"¿Cuáles son las 5 dimensiones de la rúbrica de Bellofatto et al. (2001)?", a:"Motivación estética (20), Potencial cognitivo de la tarea (25), Calidad de recursos (20), Andamiaje del proceso (20), Evaluación alineada (15)." },
+  { s:"WebQuest", q:"¿En qué año se actualizó la WebQuest para la Web 2.0 y qué incorporó?", a:"En 2007. Incorporó wikis, blogs y herramientas colaborativas. El alumno ahora también CREA contenido web." },
+  { s:"Blog", q:"¿Cómo se organiza el contenido en un blog?", a:"En orden cronológico inverso: la entrada más reciente aparece siempre primero." },
+  { s:"Blog", q:"¿Quién y cuándo publicó el primer blog?", a:"Justin Hall en 1994, con links.net. El término 'weblog' aún no existía." },
+  { s:"Blog", q:"¿Cuáles son los 5 tipos de blog?", a:"Personal, temático, corporativo, edublog y colaborativo." },
+  { s:"Blog", q:"¿Qué es Blogger y a quién pertenece?", a:"Plataforma gratuita de publicación de blogs propiedad de Google (desde 2003). No requiere programación ni servidor propio." },
+  { s:"Blog", q:"¿Cuáles son las 7 secciones del panel de Blogger?", a:"Nueva entrada, Entradas, Páginas, Comentarios, Estadísticas, Diseño/Tema y Configuración." },
+  { s:"Blog", q:"¿Por qué NO se deben poner más de 2 videos por entrada en Blogger?", a:"Porque afecta la velocidad de carga de la página." },
+  { s:"Blog", q:"¿Cuál es la diferencia entre una Entrada y una Página en Blogger?", a:"Las entradas son cronológicas y aparecen en el feed. Las páginas son estáticas (Acerca de, Contacto) y no aparecen en el feed principal." },
+  { s:"WordPress", q:"¿Cuál es la diferencia fundamental entre WordPress.com y WordPress.org?", a:"Son el mismo software pero con modelos distintos. .com está hospedado por Automattic (gratuito). .org es software libre que tú instalas en tu propio servidor." },
+  { s:"WordPress", q:"¿Qué porcentaje del web usa WordPress?", a:"El 43% de todos los sitios web del mundo." },
+  { s:"WordPress", q:"¿Qué es Gutenberg y cuándo se lanzó?", a:"El editor de bloques de WordPress. Se lanzó con WordPress 5.0 en 2018. Reemplazó al editor clásico. Cada elemento es un bloque independiente." },
+  { s:"WordPress", q:"¿Cuál es la diferencia entre Categorías y Etiquetas en WordPress?", a:"Las categorías tienen estructura jerárquica (pueden tener subcategorías). Las etiquetas son planas, sin jerarquía entre sí." },
+  { s:"WordPress", q:"¿Qué es un Bloque Reutilizable en Gutenberg?", a:"Una estructura diseñada una vez que puede insertarse en cualquier entrada con un clic. Garantiza consistencia sin esfuerzo repetitivo." },
+  { s:"WordPress", q:"¿Qué bloque de Gutenberg se usa para mostrar código con resaltado de sintaxis?", a:"El bloque 'Código' (</>). Aplica resaltado de sintaxis automáticamente para JS, PHP, Python, CSS, etc." },
+  { s:"Wikis", q:"¿Qué significa 'wiki' y de dónde viene?", a:"Del hawaiano 'wiki wiki', que significa 'rápido'." },
+  { s:"Wikis", q:"¿Quién creó la primera Wiki y para qué propósito?", a:"Ward Cunningham en 1995 (WikiWikiWeb) para que programadores compartieran patrones de diseño de software colaborativamente." },
+  { s:"Wikis", q:"¿Cuál es la característica más distintiva de una Wiki frente a un Blog o Google Docs?", a:"La edición de lo ajeno: cualquier miembro puede editar lo que otro escribió, sin necesitar permiso explícito." },
+  { s:"Wikis", q:"¿Cuáles son las 7 características de una Wiki verdadera?", a:"Edición abierta, historial de versiones, páginas enlazadas, sin cronología, acceso configurable, sintaxis simplificada y búsqueda interna." },
+  { s:"Wikis", q:"¿Por qué la Wiki organiza el conocimiento como red y no como lista?", a:"Porque las páginas se conectan entre sí mediante enlaces internos. Un concepto lleva a otro — es una red temática, no una cronología." },
+  { s:"Wikis", q:"¿Cuál es la Wiki técnica considerada la mejor mantenida del mundo?", a:"La Arch Linux Wiki (wiki.archlinux.org)." },
+  { s:"Wikis", q:"¿Cuáles son las 5 decisiones antes de crear una Wiki?", a:"¿Para quién es?, ¿Qué documenta?, ¿Cuál es la jerarquía?, ¿Quién mantiene qué?, ¿Cuándo se considera lista?" },
+  { s:"Wikis", q:"¿Cómo se crea un enlace interno en Notion?", a:"Escribiendo '@' + nombre de la página, o '[[' + nombre de la página." },
+  { s:"Wikis", q:"¿Por qué una Wiki abandonada es peor que no tener Wiki?", a:"Porque genera información desactualizada que el equipo puede tomar como válida, causando errores y confusión." },
+];
+
+let currentCard = 0;
+function updateCard() {
+  const c = cards[currentCard];
+  document.getElementById('fc').classList.remove('flipped');
+  setTimeout(() => {
+    document.getElementById('fc-section').textContent = c.s;
+    document.getElementById('fc-q').textContent = c.q;
+    document.getElementById('fc-a').textContent = c.a;
+    document.getElementById('fc-counter').textContent = `${currentCard+1} / ${cards.length}`;
+  }, 150);
+}
+function flipCard() { document.getElementById('fc').classList.toggle('flipped'); }
+function nextCard() { currentCard = (currentCard+1) % cards.length; updateCard(); }
+function prevCard() { currentCard = (currentCard-1+cards.length) % cards.length; updateCard(); }
+updateCard();
+
+// =================== QUIZ ===================
+const questions = [
+  { q:"¿En qué niveles de Bloom opera la WebQuest?", opts:["Niveles 1 y 2","Niveles 3 al 6","Niveles 1 al 3","Todos los niveles"], ans:1, exp:"La WebQuest está diseñada para niveles 3–6 (Aplicar, Analizar, Evaluar, Crear). La búsqueda libre se queda en 1–2." },
+  { q:"¿Cuántos elementos tiene la estructura de una WebQuest según Dodge?", opts:["4","5","6","7"], ans:2, exp:"Los 6 elementos son: Introducción, Tarea, Proceso, Recursos, Evaluación y Conclusión." },
+  { q:"¿Cuál es el 'corazón' de una WebQuest?", opts:["La introducción","La tarea","Los recursos","La evaluación"], ans:1, exp:"La Tarea es el corazón. Define el producto final y debe exigir pensamiento complejo (Bloom 3+)." },
+  { q:"¿En qué año se refinaron los 6 elementos con Tom March?", opts:["1995","1997","1999","2002"], ans:1, exp:"En 1999, Dodge colaboró con Tom March y se definieron claramente los 6 elementos y las rúbricas de evaluación." },
+  { q:"¿Cuál es el puntaje máximo de la dimensión 'Potencial cognitivo de la tarea' en Bellofatto?", opts:["15","20","25","30"], ans:2, exp:"La dimensión de mayor peso es el Potencial cognitivo de la tarea con 25 puntos de 100." },
+  { q:"¿Cómo se organiza el contenido en un blog?", opts:["Orden alfabético","Por categorías jerárquicas","Orden cronológico inverso","Red de páginas enlazadas"], ans:2, exp:"El blog se organiza en orden cronológico inverso: la entrada más reciente aparece siempre primero." },
+  { q:"¿A qué empresa pertenece Blogger?", opts:["Meta","Microsoft","Google","Automattic"], ans:2, exp:"Google adquirió Blogger comprando Pyra Labs en 2003." },
+  { q:"¿Cuál es la diferencia principal entre una entrada y una página en Blogger?", opts:["Las páginas tienen más texto","Las entradas son cronológicas, las páginas son estáticas","Las páginas tienen comentarios","No hay diferencia"], ans:1, exp:"Las entradas aparecen en el feed cronológico. Las páginas son estáticas (Acerca de, Contacto) y no aparecen en el feed principal." },
+  { q:"¿Cuál es una buena práctica para imágenes en Blogger?", opts:["Siempre usar formato BMP","No agregar alt text para no complicar","Dimensión máx 1200px y agregar alt text","Subir imágenes de más de 5MB"], ans:2, exp:"Formato WebP/JPEG para carga rápida, máximo 1200px de ancho, y SIEMPRE completar el campo Alt text (requerido para SEO y accesibilidad)." },
+  { q:"¿Cuántos blogs puede tener un ciclo de publicación completo en Blogger?", opts:["3 etapas","4 etapas","6 etapas","8 etapas"], ans:2, exp:"El ciclo completo en Blogger tiene 6 etapas: Planificar, Redactar, Enriquecer, Optimizar, Previsualizar y Publicar." },
+  { q:"¿Qué porcentaje del web funciona con WordPress?", opts:["13%","25%","43%","60%"], ans:2, exp:"WordPress impulsa el 43% de todos los sitios web del mundo, siendo el CMS más usado por más de 15 años." },
+  { q:"¿Cuál es la diferencia principal entre WordPress.com y WordPress.org?", opts:["Son plataformas completamente distintas sin relación","Mismo software, WordPress.com hospedado por Automattic y .org lo instalas tú","WordPress.org es gratuito y .com es de pago","Solo cambia el diseño"], ans:1, exp:"Son el mismo software base pero .com es hospedado por Automattic (sin tocar servidores) y .org lo instalas tú con hosting propio." },
+  { q:"¿En qué versión de WordPress se lanzó el editor Gutenberg?", opts:["WordPress 4.0","WordPress 5.0","WordPress 6.0","WordPress 3.5"], ans:1, exp:"WordPress 5.0 en 2018 introdujo Gutenberg, el editor de bloques que reemplazó al editor clásico." },
+  { q:"¿Cuántos bloques disponibles tiene Gutenberg aproximadamente?", opts:["+20","+50","+90","+200"], ans:2, exp:"Gutenberg tiene más de 90 bloques disponibles para todo tipo de contenido." },
+  { q:"¿Qué diferencia las Categorías de las Etiquetas en WordPress?", opts:["Las categorías tienen colores y las etiquetas no","Las categorías son jerárquicas y las etiquetas son planas","Las etiquetas son más importantes para SEO","No hay diferencia práctica"], ans:1, exp:"Las categorías tienen estructura jerárquica (pueden tener subcategorías). Las etiquetas son planas, sin jerarquía entre sí." },
+  { q:"¿De dónde viene la palabra 'wiki'?", opts:["Del japonés, significa 'enciclopedia'","Del hawaiano 'wiki wiki', que significa 'rápido'","Del inglés 'web + link'","Del griego, significa 'conocimiento común'"], ans:1, exp:"Wiki viene del hawaiano 'wiki wiki' que significa 'rápido'. Lo nombró así Ward Cunningham al crear la primera Wiki en 1995." },
+  { q:"¿Cuál es la característica MÁS distintiva de una Wiki frente a un Blog?", opts:["Tiene más páginas","Cualquier miembro puede editar lo que otro escribió","No tiene fecha de publicación","Tiene historial de versiones"], ans:1, exp:"La edición de lo ajeno: cualquier usuario autorizado puede editar cualquier página — no solo quien la creó. Eso la define como Wiki." },
+  { q:"¿Cuántas características debe tener una Wiki verdadera?", opts:["4","5","7","10"], ans:2, exp:"Toda Wiki debe cumplir 7 características: edición abierta, historial, páginas enlazadas, sin cronología, acceso configurable, sintaxis simplificada y búsqueda interna." },
+  { q:"¿Cómo se crea un enlace interno en Notion?", opts:["Con / + nombre","Con # + nombre","Con @ + nombre o [[ + nombre","Con * + nombre"], ans:2, exp:"En Notion, '@' + nombre de página o '[[' + nombre crea un enlace interno. Es la misma sintaxis de MediaWiki o GitHub Wiki." },
+  { q:"¿Cuál es la Wiki técnica considerada la mejor mantenida del mundo?", opts:["Wikipedia","MDN Web Docs","Arch Linux Wiki","GitHub Wiki de React"], ans:2, exp:"La Arch Linux Wiki (wiki.archlinux.org) es considerada la Wiki técnica mejor mantenida del mundo, con miles de páginas editadas desde 2005." },
+];
+
+let answered = 0, correct = 0;
+function buildQuiz() {
+  const cont = document.getElementById('quiz-container');
+  cont.innerHTML = '';
+  questions.forEach((q, i) => {
+    cont.innerHTML += `
+      <div class="quiz-q" id="qq${i}">
+        <div class="q-counter">
+          <span>Pregunta ${i+1} de ${questions.length}</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:${((i+1)/questions.length)*100}%"></div></div>
+          <span id="score-${i}">—</span>
+        </div>
+        <p>${q.q}</p>
+        <div class="quiz-opts">
+          ${q.opts.map((o,j)=>`<button class="quiz-opt" onclick="answer(${i},${j})" id="opt-${i}-${j}">${o}</button>`).join('')}
+        </div>
+        <div class="quiz-exp" id="exp-${i}">${q.exp}</div>
+      </div>`;
+  });
+}
+function answer(qi, ai) {
+  const q = questions[qi];
+  if (document.getElementById(`exp-${qi}`).style.display === 'block') return;
+  q.opts.forEach((_, j) => {
+    const btn = document.getElementById(`opt-${qi}-${j}`);
+    btn.disabled = true;
+    if (j === q.ans) btn.classList.add('correct');
+    else if (j === ai) btn.classList.add('wrong');
+  });
+  document.getElementById(`exp-${qi}`).style.display = 'block';
+  if (ai === q.ans) { correct++; document.getElementById(`score-${qi}`).textContent = '✅'; document.getElementById(`score-${qi}`).style.color = 'var(--correct)'; }
+  else { document.getElementById(`score-${qi}`).textContent = '❌'; document.getElementById(`score-${qi}`).style.color = 'var(--wrong)'; }
+  answered++;
+  if (answered === questions.length) {
+    setTimeout(() => {
+      document.getElementById('quiz-score').style.display = 'block';
+      const pct = Math.round((correct/questions.length)*100);
+      const emoji = pct>=90?'🏆':pct>=70?'👍':pct>=50?'😅':'💪';
+      document.getElementById('score-emoji').textContent = emoji;
+      document.getElementById('score-num').textContent = `${correct} / ${questions.length} correctas (${pct}%)`;
+      const msgs = {90:'¡Excelente! Estás lista para el examen.',70:'Muy bien — repasa los temas donde fallaste.',50:'Mitad y mitad — vale la pena repasar la guía.',0:'Estudia la guía completa y vuelve a intentarlo.'};
+      document.getElementById('score-msg').textContent = pct>=90?msgs[90]:pct>=70?msgs[70]:pct>=50?msgs[50]:msgs[0];
+      document.getElementById('quiz-score').scrollIntoView({behavior:'smooth'});
+    }, 500);
+  }
+}
+function resetQuiz() {
+  answered = 0; correct = 0;
+  document.getElementById('quiz-score').style.display = 'none';
+  buildQuiz();
+  window.scrollTo(0, document.getElementById('quiz').offsetTop);
+}
+buildQuiz();
+</script>
+</body>
+</html>
